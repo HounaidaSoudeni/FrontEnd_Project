@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineLog — Mon Journal de Films</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <!--HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">Cine<em>Log</em></span>
+      </div>
+
+      <!-- Navigation tabs -->
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="search">Rechercher</button>
+        <button class="tab-btn" data-tab="watchlist">
+          Watchlist <span class="badge" id="badgeWatchlist">0</span>
+        </button>
+        <button class="tab-btn" data-tab="seen">
+          Déjà vus <span class="badge" id="badgeSeen">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!--MAIN-->
+  <main class="main-content">
+
+    <!-- Recherche -->
+    <section class="page active" id="page-search">
+      <div class="search-hero">
+        <h1 class="hero-title">Trouve ton prochain film<em>.</em></h1>
+        <p class="hero-sub">Recherche, ajoute à ta watchlist, note et critique.</p>
+
+        <div class="search-bar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Titre du film…"
+            autocomplete="off"
+          />
+          <button id="searchBtn">Chercher</button>
+        </div>
+
+        <!-- Genres rapides -->
+        <div class="genre-pills" id="genrePills"></div>
+      </div>
+
+      <!-- Loader -->
+      <div class="loader" id="loader">
+        <div class="loader-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <p>Recherche en cours…</p>
+      </div>
+
+      <!-- Erreur -->
+      <div class="error-box" id="errorBox"></div>
+
+      <!-- Résultats -->
+      <div class="results-header" id="resultsHeader"></div>
+      <div class="movies-grid" id="moviesGrid"></div>
+    </section>
+
+    <!--  Watchlist-->
+    <section class="page" id="page-watchlist">
+      <div class="list-header">
+        <h2>Ma Watchlist</h2>
+        <p class="list-sub">Films à regarder</p>
+      </div>
+      <div class="movies-grid" id="watchlistGrid"></div>
+      <div class="empty-state" id="emptyWatchlist">
+        <span>🍿</span>
+        <p>Ta watchlist est vide.<br>Recherche des films et ajoute-les !</p>
+      </div>
+    </section>
+
+    <!--  Déjà vus  -->
+    <section class="page" id="page-seen">
+      <div class="list-header">
+        <h2>Déjà vus</h2>
+        <p class="list-sub">Films regardés &amp; notés</p>
+      </div>
+      <div class="movies-grid" id="seenGrid"></div>
+      <div class="empty-state" id="emptySeen">
+        <span>🎥</span>
+        <p>Aucun film regardé pour l'instant.<br>Marque un film comme vu pour commencer !</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-body">
+        <div class="modal-poster-wrap">
+          <img class="modal-poster" id="modalPoster" src="" alt="" />
+        </div>
+        <div class="modal-info">
+          <div class="modal-meta" id="modalMeta"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-overview" id="modalOverview"></p>
+
+          <div class="rating-section" id="ratingSection" style="display:none">
+            <div class="rating-label">Ta note</div>
+            <div class="stars-row" id="starsRow"></div>
+            <textarea
+              id="reviewInput"
+              class="review-input"
+              placeholder="Écris ta critique (optionnel)…"
+              rows="3"
+            ></textarea>
+            <button class="btn-save-review" id="btnSaveReview">Sauvegarder</button>
+          </div>
+
+        
+          <div class="review-display" id="reviewDisplay" style="display:none"></div>
+
+      
+          <div class="modal-actions" id="modalActions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
