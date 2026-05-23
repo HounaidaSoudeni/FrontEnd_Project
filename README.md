@@ -1,0 +1,1 @@
+CineLog — Application web de journal cinématographique permettant de rechercher des films via l'API TMDB, de gérer une watchlist, de marquer les films comme vus, et d'attribuer une note et une critique personnelle. Les données sont sauvegardées localement dans le navigateur via localStorage.
